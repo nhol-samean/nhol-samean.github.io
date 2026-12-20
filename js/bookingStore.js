@@ -6,9 +6,6 @@ const BOOKING_KEY = "tourfcg_bookings";
 const getBookings = () => JSON.parse(localStorage.getItem(BOOKING_KEY) || "[]");
 const saveBookings = list => localStorage.setItem(BOOKING_KEY, JSON.stringify(list));
 
-const findActiveBooking = (user, title, date) => getBookings().find(b =>
-    b.user === user && b.tour === title && b.date === date && b.status !== "Cancelled");
-
 const findActiveBookingOnDate = (user, date) => getBookings().find(b =>
     b.user === user && b.date === date && b.status !== "Cancelled");
 
