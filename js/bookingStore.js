@@ -1,5 +1,6 @@
 
-const TELEGRAM_URL = "https://script.google.com/macros/s/AKfycbzJwS9zOsaL_3dtMZMmjB1wLKNqu3HT5eR1LQsd7GRjOpC1c1LgPpzNoIhG7saKYotZqA/exec"; 
+const TELEGRAM_URL = "https://script.google.com/macros/s/AKfycbzNmkjPs-iuIdrJ3v_XWRPfeyFS5IdeH0iBGBgE9J55zaEU1mJM3fjudVvjIDF8gebxAQ/exec";
+const TELEGRAM_KEY = "tfcg-9xF2mQ7vR4pL6wZ3";
 const BOOKING_KEY = "tourfcg_bookings";
 
 const getBookings = () => JSON.parse(localStorage.getItem(BOOKING_KEY) || "[]");
@@ -23,7 +24,10 @@ async function sendTelegram(type, b) {
         `Payment: ${b.payment}`, `Status: ${b.status}`
     ].join("\n");
     try {
-        const res = await fetch(TELEGRAM_URL, { method: "POST", body: JSON.stringify({ text }) });
+        const res = await fetch(TELEGRAM_URL, {
+            method: "POST",
+            body: JSON.stringify({ text, key: TELEGRAM_KEY })
+        });
         return (await res.json()).ok === true;
     } catch (error) {
         console.error(error);
@@ -33,7 +37,7 @@ async function sendTelegram(type, b) {
 
 function invoiceHtml(b) {
     const rows = [["Tour", b.tour], ["Travel date", b.date], ["Guests", b.guests],
-        ["Name", b.name], ["Phone", b.phone], ["Email", b.user], ["Payment", b.payment]];
+    ["Name", b.name], ["Phone", b.phone], ["Email", b.user], ["Payment", b.payment]];
     return `
         <div class="inv-head">
             <div><h2>TOURFCG Invoice</h2><p>Code: <b>${escapeHtml(b.code)}</b></p></div>
